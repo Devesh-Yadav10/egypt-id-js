@@ -383,6 +383,13 @@ export function getBirthYear(nationalId: string): number | null {
   return birthDate ? Number.parseInt(birthDate.slice(0, 4), 10) : null;
 }
 
+/** Return whether the ID holder was born in the given four-digit year, or `null` for invalid input. */
+export function isBornInYear(nationalId: string, year: number): boolean | null {
+  if (!Number.isInteger(year) || year < 1000 || year > 9999) return null;
+  const birthYear = getBirthYear(nationalId);
+  return birthYear === null ? null : birthYear === year;
+}
+
 /** Return whether the birth year is a leap year, or `null` for invalid IDs. */
 export function wasBornInLeapYear(nationalId: string): boolean | null {
   const year = getBirthYear(nationalId);
