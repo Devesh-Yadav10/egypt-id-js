@@ -112,6 +112,20 @@ getBirthYear('30508200201241'); // 2005
 getBirthYear('invalid'); // null
 ```
 
+### `isBornInYear(id: string, year: number): boolean | null`
+
+Returns `true` if the birth year matches the given four-digit integer, `false` if it does not, or `null` for invalid IDs or years.
+
+```ts
+import { isBornInYear } from '@mohmad-dev/egypt-id-js';
+
+// Fabricated IDs, for demonstration only.
+isBornInYear('29901150101234', 1999); // true
+isBornInYear('30508200201241', 1999); // false
+isBornInYear('invalid', 1999); // null
+isBornInYear('29901150101234', 99); // null
+```
+
 ### `getSerialNumber(id: string): string | null`
 
 Returns the three serial digits that precede the gender digit as a string (leading zeros preserved), or `null` instead of throwing when the ID is invalid.
