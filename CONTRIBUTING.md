@@ -21,8 +21,11 @@ npm run build
 ```
 
 Node 18+ is required. The library has zero runtime dependencies —
-please keep it that way. CI runs typecheck, tests, and build on
-Node 18, 20, and 22 for every pull request.
+please keep it that way. CI runs typecheck, tests with coverage, and build on
+Node 18, 20, and 22 for every pull request. Run `npm run test:coverage` locally
+to see the text summary for all `src/` files. The initial minimums are 95% for
+lines, statements, and functions, and 90% for branches, leaving a small margin
+below the measured baseline without allowing large coverage regressions.
 
 ## Before you start
 

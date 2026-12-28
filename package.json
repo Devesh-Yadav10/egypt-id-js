@@ -52,6 +52,7 @@
     "build": "tsup src/index.ts --format esm,cjs --dts --clean",
     "examples": "npm run build && node examples/form-validation.mjs && node examples/batch-import.mjs && node examples/api-handler.mjs",
     "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
     "typecheck": "tsc --noEmit",
     "prepublishOnly": "npm run typecheck && npm test && npm run build"
   },
@@ -59,6 +60,7 @@
     "node": ">=18"
   },
   "devDependencies": {
+    "@vitest/coverage-v8": "3.2.7",
     "tsup": "^8.4.0",
     "typescript": "^5.8.0",
     "vitest": "^3.1.0"
