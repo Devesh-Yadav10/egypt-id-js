@@ -345,6 +345,18 @@ getBirthDate('  ٢٩٩٠١١٥٠١٠١٢٣٤  '); // '1999-01-15'
 getBirthDate('29902300101234'); // null (Feb 30)
 ```
 
+### `isBornAfter(id: string, date: Date | string): boolean`
+
+Returns true if the valid ID's birth date is strictly after the supplied UTC calendar day. Accepts a valid `Date` or an ISO `YYYY-MM-DD` string. Equal dates, invalid IDs and invalid dates return false.
+
+```ts
+import { isBornAfter } from '@mohmad-dev/egypt-id-js';
+
+isBornAfter('29901150101234', '1999-01-14'); // true
+isBornAfter('29901150101234', '1999-01-15'); // false
+isBornAfter('29901150101234', new Date('1999-01-16T00:00:00Z')); // false
+```
+
 ### `isBornInCentury(id: string, century: unknown): boolean`
 
 Use the two-digit code `19` for the 1900s or `20` for the 2000s. Invalid IDs and all other codes return `false`.

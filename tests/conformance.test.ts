@@ -80,6 +80,7 @@ describe('public API surface (stability contract)', () => {
       'getZodiacSign',
       'isAdult',
       'isBirthdayToday',
+      'isBornAfter',
       'isBornInCentury',
       'isBornInGovernorate',
       'isBornInMonth',

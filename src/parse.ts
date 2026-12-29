@@ -202,6 +202,36 @@ export function getBirthDate(
   return tryParseEgyptId(nationalId, referenceDate)?.birthDate ?? null;
 }
 
+/**
+ * Return true when a valid ID's birth date is strictly after the supplied
+ * UTC calendar date. Accepts a Date or a strict ISO YYYY-MM-DD string.
+ * Invalid input returns false.
+ */
+export function isBornAfter(nationalId: string, date: Date | string): boolean {
+  let cutoff: Date;
+  if (typeof date === 'string') {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
+    cutoff = new Date(`${date}T00:00:00Z`);
+    if (Number.isNaN(cutoff.getTime()) || cutoff.toISOString().slice(0, 10) !== date) return false;
+  } else if (date instanceof Date) {
+    // Read the native Date value without relying on overridden methods.
+    try {
+      cutoff = new Date(Date.prototype.getTime.call(date));
+    } catch {
+      return false;
+    }
+    if (Number.isNaN(cutoff.getTime())) return false;
+  } else {
+    return false;
+  }
+
+  const birthDate = getBirthDate(nationalId);
+  if (birthDate === null) return false;
+  // Compare calendar days, not times within the cutoff day.
+  cutoff.setUTCHours(0, 0, 0, 0);
+  return new Date(`${birthDate}T00:00:00Z`).getTime() > cutoff.getTime();
+}
+
 /** Return the encoded birth century, or `null` for an invalid ID. */
 export function getBirthCentury(nationalId: string): EgyptIdInfo['century'] | null {
   return tryParseEgyptId(nationalId)?.century ?? null;
