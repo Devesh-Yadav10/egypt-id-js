@@ -202,36 +202,6 @@ export function getBirthDate(
   return tryParseEgyptId(nationalId, referenceDate)?.birthDate ?? null;
 }
 
-/**
- * Return true when a valid ID's birth date is strictly after the supplied
- * UTC calendar date. Accepts a Date or a strict ISO YYYY-MM-DD string.
- * Invalid input returns false.
- */
-export function isBornAfter(nationalId: string, date: Date | string): boolean {
-  let cutoff: Date;
-  if (typeof date === 'string') {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
-    cutoff = new Date(`${date}T00:00:00Z`);
-    if (Number.isNaN(cutoff.getTime()) || cutoff.toISOString().slice(0, 10) !== date) return false;
-  } else if (date instanceof Date) {
-    // Read the native Date value without relying on overridden methods.
-    try {
-      cutoff = new Date(Date.prototype.getTime.call(date));
-    } catch {
-      return false;
-    }
-    if (Number.isNaN(cutoff.getTime())) return false;
-  } else {
-    return false;
-  }
-
-  const birthDate = getBirthDate(nationalId);
-  if (birthDate === null) return false;
-  // Compare calendar days, not times within the cutoff day.
-  cutoff.setUTCHours(0, 0, 0, 0);
-  return new Date(`${birthDate}T00:00:00Z`).getTime() > cutoff.getTime();
-}
-
 /** Return the encoded birth century, or `null` for an invalid ID. */
 export function getBirthCentury(nationalId: string): EgyptIdInfo['century'] | null {
   return tryParseEgyptId(nationalId)?.century ?? null;
@@ -662,4 +632,60 @@ export function isBornOnDayOfMonth(nationalId: string, day: number): boolean {
 export function isBornInMonth(nationalId: string, month: unknown): boolean {
   if (typeof month !== 'number' || !Number.isInteger(month) || month < 1 || month > 12) return false;
   return getBirthMonth(nationalId) === month;
+}
+
+/**
+ * Resolve the date for `isBornBefore` as `YYYY-MM-DD`: a valid `Date` (its UTC
+ * calendar day) or a `YYYY-MM-DD` string naming a real day. Anything else is `null`.
+ */
+function resolveCalendarDay(date: unknown): string | null {
+  if (date instanceof Date) {
+    if (Number.isNaN(date.getTime())) return null;
+    return date.toISOString().slice(0, 10);
+  }
+  if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
+  const parsed = new Date(`${date}T00:00:00Z`);
+  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === date ? date : null;
+}
+
+/**
+ * Return `true` when the National ID is valid and the birth date is strictly
+ * before `date`, a `Date` (compared by its UTC calendar day) or a `YYYY-MM-DD`
+ * string. Being born on that day returns `false`, and so do invalid IDs and
+ * invalid dates. It never throws.
+ */
+export function isBornBefore(nationalId: string, date: unknown): boolean {
+  const day = resolveCalendarDay(date);
+  if (day === null) return false;
+  const birthDate = getBirthDate(nationalId);
+  return birthDate !== null && birthDate < day;
+}
+
+/**
+ * Return true when a valid ID's birth date is strictly after the supplied
+ * UTC calendar date. Accepts a Date or a strict ISO YYYY-MM-DD string.
+ * Invalid input returns false.
+ */
+export function isBornAfter(nationalId: string, date: unknown): boolean {
+  let cutoff: Date;
+  if (typeof date === 'string') {
+    const day = resolveCalendarDay(date);
+    if (day === null) return false;
+    cutoff = new Date(`${day}T00:00:00Z`);
+  } else if (date instanceof Date) {
+    try {
+      cutoff = new Date(Date.prototype.getTime.call(date));
+    } catch {
+      return false;
+    }
+    if (Number.isNaN(cutoff.getTime())) return false;
+  } else {
+    return false;
+  }
+
+  const birthDate = getBirthDate(nationalId);
+  if (birthDate === null) return false;
+  // Compare calendar days, not times within the cutoff day.
+  cutoff.setUTCHours(0, 0, 0, 0);
+  return new Date(`${birthDate}T00:00:00Z`).getTime() > cutoff.getTime();
 }

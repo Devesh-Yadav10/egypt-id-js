@@ -18,6 +18,7 @@ describe('isBornAfter', () => {
     expect(date.getTime()).toBe(timestamp);
     expect(isBornAfter(id, new Date('1999-01-15T23:59:59Z'))).toBe(false);
     expect(isBornAfter(id, new Date('1999-01-16T00:00:00Z'))).toBe(false);
+    expect(isBornAfter(id, new Date('+010000-01-01T00:00:00Z'))).toBe(false);
   });
 
   it('returns false for invalid and future IDs', () => {
@@ -28,8 +29,8 @@ describe('isBornAfter', () => {
 
   it('rejects invalid dates and unsupported inputs', () => {
     for (const invalid of ['1999-02-29', '2000-02-30', '1999-01-1', '01/14/1999',
-      '1999-01-14T00:00:00Z', ' 1999-01-14 ', '', new Date(NaN), null, undefined, 0, {}]) {
-      expect(isBornAfter(id, invalid as Date | string)).toBe(false);
+      '1999-01-14T00:00:00Z', ' 1999-01-14 ', '', new Date(NaN), new Proxy(new Date(), {}), null, undefined, 0, {}]) {
+      expect(isBornAfter(id, invalid)).toBe(false);
     }
   });
 });

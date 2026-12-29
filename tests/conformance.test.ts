@@ -81,6 +81,7 @@ describe('public API surface (stability contract)', () => {
       'isAdult',
       'isBirthdayToday',
       'isBornAfter',
+      'isBornBefore',
       'isBornInCentury',
       'isBornInGovernorate',
       'isBornInMonth',
