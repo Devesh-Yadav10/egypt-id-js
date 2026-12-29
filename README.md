@@ -1037,6 +1037,8 @@ npm run build
 npm run examples
 ```
 
+For changes to packaging or public types, contributors can run `npm run test:smoke` to validate the packed ESM, CJS and TypeScript entry points.
+
 ## Related packages
 
 - [`mohmad-dev/laravel-egypt-id`](https://github.com/mohmad-dev/laravel-egypt-id) — Laravel/PHP companion: validate the same Egyptian National IDs server-side

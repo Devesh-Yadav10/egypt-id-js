@@ -78,6 +78,7 @@
     "build": "tsup src/index.ts src/zod.ts --format esm,cjs --dts --clean",
     "examples": "npm run build && node examples/form-validation.mjs && node examples/batch-import.mjs && node examples/api-handler.mjs",
     "test": "vitest run",
+    "test:smoke": "node scripts/smoke-test.mjs",
     "test:coverage": "vitest run --coverage",
     "typecheck": "tsc --noEmit",
     "prepublishOnly": "npm run typecheck && npm test && npm run build"

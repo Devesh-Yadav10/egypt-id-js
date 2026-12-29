@@ -27,6 +27,8 @@ to see the text summary for all `src/` files. The initial minimums are 95% for
 lines, statements, and functions, and 90% for branches, leaving a small margin
 below the measured baseline without allowing large coverage regressions.
 
+Run `npm run test:smoke` after changes to package exports, build output, or public types; it installs the packed tarball in an isolated offline consumer.
+
 ## Before you start
 
 - Comment on the issue you want to work on so two people don't build
